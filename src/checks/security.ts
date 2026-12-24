@@ -98,7 +98,7 @@ export function checkSecurity(targetDir: string, ignorePatterns: string[] = []):
 
       if (
         (entry.relPath.startsWith('src/') || entry.relPath.includes('/src/')) &&
-        /\bdebugger\s*;/.test(line)
+        /^\s*debugger\s*;?\s*(?:\/\/.*)?$/.test(line)
       ) {
         findings.push({
           id: 'security.debugger-statement',
@@ -106,7 +106,7 @@ export function checkSecurity(targetDir: string, ignorePatterns: string[] = []):
           severity: 'warn',
           file: entry.relPath,
           line: i + 1,
-          message: 'Leftover `debugger;` statement found in source code.',
+          message: 'Leftover debugger statement found in source code.',
           fixHint: 'Remove debugging breakpoints before release.',
         });
       }

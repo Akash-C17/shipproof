@@ -11,7 +11,7 @@ Packages break right at release time for predictable reasons:
 
 - Uncommitted files or detached `HEAD` slipping into a tag/publish.
 - `package.json` or `composer.json` missing `main`/`bin`/`types` build outputs, invalid SemVer, or missing metadata.
-- Unresolved placeholders (`[REPLACE_AFTER_PUBLISH]`, `YOUR_USERNAME`, `TODO:`, `TBD`) left in `README.md`, or missing `LICENSE`.
+- Unresolved template placeholders or draft markers left in `README.md`, or missing `LICENSE`.
 - Committed `.env` files, `APP_DEBUG=true`, leftover `debugger;` statements, or leaked API tokens.
 - Missing GitHub Actions workflows or automated tests.
 
