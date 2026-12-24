@@ -1,0 +1,59 @@
+name: 'ShipProof Release Gate'
+description: 'Pre-ship release readiness gate, secret/manifest/CI auditor, and verifiable proof receipt generator.'
+author: 'mohmad-dev'
+
+inputs:
+  path:
+    description: 'Target repository directory to audit'
+    required: false
+    default: '.'
+  format:
+    description: 'Output format: pretty | json | markdown | sarif'
+    required: false
+    default: 'pretty'
+  strict:
+    description: 'Fail on warnings as well as errors'
+    required: false
+    default: 'false'
+  allow-dirty:
+    description: 'Allow uncommitted git changes'
+    required: false
+    default: 'false'
+  skip:
+    description: 'Comma-separated checks to skip (git,manifest,docs,security,ci)'
+    required: false
+    default: ''
+  output:
+    description: 'Optional output file path for the formatted receipt'
+    required: false
+    default: ''
+  node-version:
+    description: 'Node.js version to setup'
+    required: false
+    default: '20'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    - name: Run ShipProof
+      shell: bash
+      run: |
+        ARGS=("check" "${{ inputs.path }}" "--format" "${{ inputs.format }}")
+        if [ "${{ inputs.strict }}" = "true" ]; then
+          ARGS+=("--strict")
+        fi
+        if [ "${{ inputs.allow-dirty }}" = "true" ]; then
+          ARGS+=("--allow-dirty")
+        fi
+        if [ -n "${{ inputs.skip }}" ]; then
+          ARGS+=("--skip" "${{ inputs.skip }}")
+        fi
+        if [ -n "${{ inputs.output }}" ]; then
+          ARGS+=("--output" "${{ inputs.output }}")
+        fi
+        npx --yes @mohmad-dev/shipproof@1.0.0 "${ARGS[@]}"

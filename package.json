@@ -1,0 +1,64 @@
+{
+  "name": "@mohmad-dev/shipproof",
+  "version": "1.0.0",
+  "description": "Zero-dependency pre-ship release readiness gate, secret/manifest/CI auditor, and verifiable proof receipt generator (CLI + TypeScript library + GitHub Action).",
+  "keywords": [
+    "release",
+    "pre-publish",
+    "ci",
+    "audit",
+    "security",
+    "secrets",
+    "manifest",
+    "receipt",
+    "sarif",
+    "cli",
+    "github-action",
+    "typescript"
+  ],
+  "homepage": "https://github.com/mohmad-dev/shipproof",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mohmad-dev/shipproof.git"
+  },
+  "license": "MIT",
+  "author": "mohmad-dev <dev.moe.ahmed@gmail.com>",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "shipproof": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "action.yml"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean && tsup src/cli.ts --format esm",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}
