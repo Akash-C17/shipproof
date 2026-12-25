@@ -27,7 +27,7 @@ jobs:
         run: npm ci
 
       - name: Verify
-        run: npm run verify
+        run: npm run typecheck && npm test && npm run build
 
       - name: Publish to npm
         run: npm publish --access public --provenance
