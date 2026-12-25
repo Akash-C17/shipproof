@@ -109,7 +109,7 @@ jobs:
 
 1. **Git (`git`)**: Verifies clean working tree, named branch (warns on detached `HEAD`), and valid commit history.
 2. **Manifest (`manifest`)**: Validates `package.json` (SemVer, `name`, `description`, `license`, `repository`/`homepage`, `main`/`module`/`types`/`bin`, and `files`) and `composer.json` (`vendor/package` naming, `description`, `license`).
-3. **Docs (`docs`)**: Checks `README.md` presence and minimum length, catches unresolved template placeholders, ensures `LICENSE`/`LICENSE.md` exists, and verifies `CHANGELOG.md` mentions the current version when present.
+3. **Docs (`docs`)**: Checks `README.md` presence and minimum length, catches unresolved template placeholders, ensures `LICENSE`/`LICENSE.md` exists, warns when `CHANGELOG.md` is missing or empty, and verifies `CHANGELOG.md` mentions the current version when present.
 4. **Security (`security`)**: Flags committed `.env*` files (allowing `.env.example`, `.env.sample`, `.env.template`, `.env.dist`), `APP_DEBUG=true` in non-example env files, leftover `debugger;` statements in `src/`, and high-confidence secret patterns (AWS, GitHub, Stripe, Slack, PEM private keys) with automatic redaction (`****` masked).
 5. **CI & Tests (`ci`)**: Verifies `.github/workflows/*.yml` and automated test files exist.
 

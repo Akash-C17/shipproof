@@ -65,9 +65,26 @@ export function checkDocs(targetDir: string, options: { projectVersion?: string 
   }
 
   const changelogPath = join(targetDir, 'CHANGELOG.md');
-  if (existsSync(changelogPath) && options.projectVersion) {
+  if (!existsSync(changelogPath)) {
+    findings.push({
+      id: 'docs.missing-changelog',
+      check: 'docs',
+      severity: 'warn',
+      message: 'CHANGELOG.md is missing.',
+      fixHint: 'Add a CHANGELOG.md documenting release notes before shipping.',
+    });
+  } else {
     const changelog = readFileSync(changelogPath, 'utf8');
-    if (!changelog.includes(options.projectVersion)) {
+    if (changelog.trim().length === 0) {
+      findings.push({
+        id: 'docs.missing-changelog',
+        check: 'docs',
+        severity: 'warn',
+        file: 'CHANGELOG.md',
+        message: 'CHANGELOG.md is empty.',
+        fixHint: 'Add release notes to CHANGELOG.md before shipping.',
+      });
+    } else if (options.projectVersion && !changelog.includes(options.projectVersion)) {
       findings.push({
         id: 'docs.changelog-stale',
         check: 'docs',
