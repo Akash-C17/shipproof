@@ -19,7 +19,7 @@
   "homepage": "https://github.com/mohmad-dev/shipproof",
   "repository": {
     "type": "git",
-    "url": "https://github.com/mohmad-dev/shipproof.git"
+    "url": "git+https://github.com/mohmad-dev/shipproof.git"
   },
   "license": "MIT",
   "author": "mohmad-dev <dev.moe.ahmed@gmail.com>",
@@ -28,7 +28,7 @@
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "shipproof": "./dist/cli.js"
+    "shipproof": "dist/cli.js"
   },
   "exports": {
     ".": {
